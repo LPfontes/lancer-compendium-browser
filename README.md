@@ -4,7 +4,15 @@ Módulo para **Foundry VTT (v11, v12 e v13)** que oferece uma **janela interativ
 
 ## Recursos
 
-- **Fonte Oficial (`lancer-data` + `compcon-locales`)**: inclui todo o SRD de regras (`lancer-srd`) e todas as coleções estruturadas (Ações, Estados e Condições, Tags, Tabelas de Estrutura/Superaquecimento, Glossário, 29 Chassis, 85 Armas, 124 Sistemas, Modificações, 30 Bônus de Núcleo, 29 Talentos, Gatilhos, Antecedentes, Equipamentos de Piloto, Recesso, Reservas, Sitreps e Ambientes).
+- **Fonte Oficial (`lancer-data` + 7 Expansões + `compcon-locales`)**: inclui todo o SRD de regras (`lancer-srd`) e todas as coleções estruturadas do Livro Básico e das 7 expansões oficiais — **51 Chassis** (incluindo variantes), armas e sistemas de fabricantes + **Exóticos e Integrados**, Modificações, Bônus de Núcleo, **40 Talentos**, **12 Vínculos (Bonds)**, Gatilhos, Antecedentes, Equipamentos de Piloto, Ações (incluindo Ações de PNJ), Estados e Condições, Tags, Tabelas de Estrutura/Superaquecimento, Glossário, Recesso, Reservas, Sitreps, Ambientes e Modelos/Recursos de PNJ.
+- **Expansões Oficiais Integradas (com tradução `pt_BR` de `compcon-locales`)**:
+  - [The Long Rim (`long-rim-data`)](https://github.com/massif-press/long-rim-data)
+  - [Operation Solstice Rain (`osr-data`)](https://github.com/massif-press/osr-data)
+  - [Siren's Song, A Mountain's Remorse (`ssmr-data`)](https://github.com/massif-press/ssmr-data)
+  - [Shadow of the Wolf (`sotw-data`)](https://github.com/massif-press/sotw-data)
+  - [No Room for a Wallflower (`wallflower-data`)](https://github.com/massif-press/wallflower-data)
+  - [Dustgrave (`dustgrave-data`)](https://github.com/massif-press/dustgrave-data)
+  - [Field Guide to the Karrakin Trade Baronies (`ktb-data`)](https://github.com/massif-press/ktb-data)
 - **Português (BR) e Inglês (`PT / EN`)**: traduzido automaticamente via `compcon-locales` (`pt_BR`), com botão na barra superior e configuração do cliente para alternar entre **Português (Brasil)** e **Inglês original**.
 - **Busca Instantânea Fuzzy + Levenshtein**: pesquise qualquer regra, ação, estado, condição, talento, chassi, arma, sistema ou tag — com tolerância a acentos, correção aproximada via **Distância de Damerau-Levenshtein** e subsequência fuzzy (ex.: `cobertuar`, `agrarar`, `baragem`, `estrtura`), sugestão *"Você quis dizer..."*, filtro por categoria, trechos destacados e navegação por teclado (`↑`/`↓`/`Enter`).
 - **Cards Estruturados estilo COMP/CON**: blocos de atributos para chassis, tags com descrição ao passar o mouse, níveis I–III de talentos, tabelas formatadas de Estrutura/Superaquecimento e envio de trechos para o **Chat** do Foundry.
@@ -50,6 +58,7 @@ Módulo para **Foundry VTT (v11, v12 e v13)** que oferece uma **janela interativ
 ## Estrutura de Dados (`data/`)
 
 - `data/lancer-data/*.json` — dados base do repositório oficial `massif-press/lancer-data`
-- `data/compcon-locales/lancer-data/pt_BR.json` — traduções PT-BR dos itens de `lancer-data`
+- `data/expansions/<expansão>/*.json` — dados oficiais das 7 expansões Massif Press (`long-rim-data`, `osr-data`, `ssmr-data`, `sotw-data`, `wallflower-data`, `dustgrave-data`, `ktb-data`)
+- `data/compcon-locales/<pacote>/pt_BR.json` — traduções PT-BR dos itens de `lancer-data` e de cada uma das 7 expansões
 - `data/compcon-locales/lancer-srd/pt_BR.json` e `en.json` — texto completo do SRD de regras do COMP/CON
 - `data/compcon-locales/ui/pt_BR.json` — traduções de interface do COMP/CON

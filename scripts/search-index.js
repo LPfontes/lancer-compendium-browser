@@ -40,7 +40,7 @@ export const SECTION_META = {
     category: "chassis",
     icon: "fa-solid fa-robot",
     accent: "#6a1b9a",
-    summary: "Todos os 29 chassis oficiais (GMS, IPS-N, SSC, HORUS, HA) com atributos, traços e núcleos."
+    summary: "Todos os 51 chassis oficiais (Livro Básico + 7 expansões) com atributos, traços e núcleos."
   },
   "comp-equipment": {
     code: "EQUIP",
@@ -48,7 +48,7 @@ export const SECTION_META = {
     category: "equipamento",
     icon: "fa-solid fa-microchip",
     accent: "#1565c0",
-    summary: "85 armas, 124 sistemas, modificações de arma e 30 bônus de núcleo."
+    summary: "Armas, sistemas, equipamentos exóticos e integrados, modificações e bônus de núcleo."
   },
   "comp-pilot": {
     code: "PILOTO",
@@ -56,7 +56,7 @@ export const SECTION_META = {
     category: "piloto",
     icon: "fa-solid fa-user-astronaut",
     accent: "#00796b",
-    summary: "29 talentos (níveis I–III), gatilhos de perícia, antecedentes e equipamentos de piloto."
+    summary: "40 talentos (níveis I–III), 12 Vínculos (Bonds), gatilhos de perícia, antecedentes e equipamentos."
   },
   "ref-missions": {
     code: "MISSÃO",
@@ -64,7 +64,7 @@ export const SECTION_META = {
     category: "missoes",
     icon: "fa-solid fa-map-location-dot",
     accent: "#e65100",
-    summary: "Ações de recesso, 40 reservas, sitreps de combate e 20 ambientes."
+    summary: "Ações de recesso, reservas, sitreps de combate, ambientes e modelos de PNJ."
   }
 };
 
@@ -172,12 +172,28 @@ export const QUICK_SHORTCUTS = [
     pageId: "pilot-talents"
   },
   {
+    id: "vinculos",
+    label: "Vínculos (Bonds)",
+    group: "Piloto",
+    icon: "fa-solid fa-handshake",
+    journalId: "comp-pilot",
+    pageId: "pilot-bonds"
+  },
+  {
     id: "gatilhos",
     label: "Gatilhos de Perícia",
     group: "Piloto",
     icon: "fa-solid fa-list-check",
     journalId: "comp-pilot",
     pageId: "pilot-skills"
+  },
+  {
+    id: "armas-exoticas",
+    label: "Armas Exóticas",
+    group: "Compêndio",
+    icon: "fa-solid fa-meteor",
+    journalId: "comp-equipment",
+    pageId: "weapons-exotic"
   },
   {
     id: "bonus-nucleo",

@@ -1,8 +1,8 @@
 {
   "id": "lancer-livro-basico-journals",
   "title": "Lancer — C/C Compêndio de Regras (SRD & Dados)",
-  "description": "Janela de referência de regras inspirada no COMP/CON com busca fuzzy (Damerau-Levenshtein), alimentada diretamente por massif-press/lancer-data e massif-press/compcon-locales (PT-BR e EN).",
-  "version": "2.1.0",
+  "description": "Janela de referência de regras inspirada no COMP/CON com busca fuzzy (Damerau-Levenshtein), alimentada por massif-press/lancer-data, 7 expansões oficiais (Long Rim, OSR, SSMR, SotW, Wallflower, Dustgrave e KTB) e massif-press/compcon-locales (PT-BR e EN).",
+  "version": "2.2.0",
   "compatibility": {
     "minimum": "11",
     "verified": "13"
@@ -14,7 +14,7 @@
   ],
   "url": "https://github.com/LPfontes/lancer-compendium-browser",
   "manifest": "https://github.com/LPfontes/lancer-compendium-browser/releases/latest/download/module.json",
-  "download": "https://github.com/LPfontes/lancer-compendium-browser/releases/download/v2.1.0/module.zip",
+  "download": "https://github.com/LPfontes/lancer-compendium-browser/releases/download/v2.2.0/module.zip",
   "esmodules": [
     "scripts/main.js"
   ],

@@ -18,14 +18,90 @@ export const MANUFACTURER_COLORS = {
   HA: "#684470"
 };
 
+/**
+ * Expansões oficiais Massif Press empacotadas em `data/expansions/<id>/`
+ * com suas respectivas traduções `pt_BR` de `compcon-locales`.
+ */
+export const EXPANSIONS = [
+  {
+    id: "long-rim-data",
+    shortLabel: "Long Rim",
+    namePt: "The Long Rim",
+    nameEn: "The Long Rim",
+    files: ["actions", "frames", "mods", "systems", "talents", "weapons"]
+  },
+  {
+    id: "osr-data",
+    shortLabel: "OSR",
+    namePt: "Operation Solstice Rain",
+    nameEn: "Operation Solstice Rain",
+    files: ["environments", "frames", "reserves", "systems", "talents", "weapons"]
+  },
+  {
+    id: "ssmr-data",
+    shortLabel: "SSMR",
+    namePt: "Siren's Song, A Mountain's Remorse",
+    nameEn: "Siren's Song, A Mountain's Remorse",
+    files: ["frames", "pilot_gear", "reserves", "systems", "talents", "weapons"]
+  },
+  {
+    id: "sotw-data",
+    shortLabel: "SotW",
+    namePt: "Shadow of the Wolf",
+    nameEn: "Shadow of the Wolf",
+    files: ["backgrounds", "bonds", "frames", "npc_features", "pilot_gear", "systems"]
+  },
+  {
+    id: "wallflower-data",
+    shortLabel: "Wallflower",
+    namePt: "No Room for a Wallflower",
+    nameEn: "No Room for a Wallflower",
+    files: ["frames", "pilot_gear", "reserves", "systems", "talents", "weapons"]
+  },
+  {
+    id: "dustgrave-data",
+    shortLabel: "Dustgrave",
+    namePt: "Dustgrave",
+    nameEn: "Dustgrave",
+    files: [
+      "core_bonuses",
+      "environments",
+      "frames",
+      "npc_features",
+      "npc_templates",
+      "pilot_gear",
+      "reserves",
+      "systems",
+      "talents",
+      "weapons"
+    ]
+  },
+  {
+    id: "ktb-data",
+    shortLabel: "KTB",
+    namePt: "Karrakin Trade Baronies",
+    nameEn: "Karrakin Trade Baronies",
+    files: ["bonds", "frames", "statuses", "systems", "tags", "talents", "weapons"]
+  }
+];
+
 function mfrColorOf(source) {
   return MANUFACTURER_COLORS[String(source || "").toUpperCase()] ?? null;
 }
 
 function mfrPillHtml(source, label = source) {
+  const srcUpper = String(source || "").toUpperCase();
+  if (srcUpper === "EXOTIC") {
+    return `<span class="cc-meta-pill is-exotic">${escapeHtml(label)}</span>`;
+  }
   const color = mfrColorOf(source);
   if (!color) return `<span class="cc-meta-pill is-accent">${escapeHtml(label)}</span>`;
   return `<span class="cc-meta-pill is-mfr" style="--mfr-color: ${color}">${escapeHtml(label)}</span>`;
+}
+
+function expPillHtml(item) {
+  if (!item?._expansion) return "";
+  return `<span class="cc-meta-pill is-expansion">${escapeHtml(item._expansion)}</span>`;
 }
 
 // ==================== Resolução de Localização (compatível com compcon-locales) ====================
@@ -43,6 +119,8 @@ const TOP_FIELDS = {
   frames: ["name", "description"],
   manufacturers: ["name", "description", "quote"],
   mods: ["name", "description", "effect"],
+  npc_features: ["name", "description", "effect", "trigger"],
+  npc_templates: ["name", "description", "tactics"],
   pilot_gear: ["name", "description", "effect"],
   reserves: ["name", "description"],
   sitreps: ["name", "description", "pcVictory", "enemyVictory", "noVictory", "objective", "deployment", "controlZone", "extraction"],
@@ -175,12 +253,51 @@ function localizeTable(table, dict) {
   return copy;
 }
 
+function localizeBond(bond, dict) {
+  const copy = structuredClone(bond);
+  const id = copy.id;
+  if (!id) return copy;
+
+  if (dict[`${id}.name`]) copy.name = dict[`${id}.name`];
+  if (Array.isArray(copy.major_ideals)) {
+    copy.major_ideals = copy.major_ideals.map((v, i) => dict[`${id}.major_ideal_${i}`] || v);
+  }
+  if (Array.isArray(copy.minor_ideals)) {
+    copy.minor_ideals = copy.minor_ideals.map((v, i) => dict[`${id}.minor_ideal_${i}`] || v);
+  }
+  if (Array.isArray(copy.questions)) {
+    copy.questions = copy.questions.map((q, i) => ({
+      ...q,
+      question: dict[`${id}.question_${i}`] || q.question,
+      options: Array.isArray(q.options)
+        ? q.options.map((opt, j) => dict[`${id}.question_${i}_option_${j}`] || opt)
+        : q.options
+    }));
+  }
+  if (Array.isArray(copy.powers)) {
+    copy.powers = copy.powers.map((p) => {
+      const next = { ...p };
+      const prefix = `${id}.power_${slug(p.name)}`;
+      for (const f of ["name", "description", "frequency", "prerequisite"]) {
+        if (dict[`${prefix}.${f}`] && String(dict[`${prefix}.${f}`]).trim()) {
+          next[f] = dict[`${prefix}.${f}`];
+        }
+      }
+      return next;
+    });
+  }
+  return copy;
+}
+
 function localizeCollection(collectionName, items, dict) {
   if (!Array.isArray(items)) return [];
   if (!dict || Object.keys(dict).length === 0) return items;
 
   if (collectionName === "tables") {
     return items.map((t) => localizeTable(t, dict));
+  }
+  if (collectionName === "bonds") {
+    return items.map((b) => localizeBond(b, dict));
   }
 
   const fields = TOP_FIELDS[collectionName] ?? ["name", "description"];
@@ -311,7 +428,20 @@ const LABELS = {
       onAttack: "Ao Atacar",
       onHit: "Ao Acertar",
       onCrit: "No Crítico",
-      onMiss: "Ao Errar"
+      onMiss: "Ao Errar",
+      variant: "Variante",
+      exotic: "Exótico",
+      integrated: "Integrado",
+      majorIdeals: "Ideais Maiores",
+      minorIdeals: "Ideais Menores",
+      bondQuestions: "Perguntas do Vínculo",
+      veteranPower: "Poder de Veterano",
+      masterPower: "Poder de Mestre",
+      prerequisite: "Pré-requisito",
+      tactics: "Táticas",
+      npcBaseFeatures: "Recursos Base",
+      npcOptionalFeatures: "Recursos Opcionais",
+      npcStandaloneFeatures: "Recursos Adicionais de PNJ"
     }
   },
   en: {
@@ -371,7 +501,20 @@ const LABELS = {
       onAttack: "On Attack",
       onHit: "On Hit",
       onCrit: "On Crit",
-      onMiss: "On Miss"
+      onMiss: "On Miss",
+      variant: "Variant",
+      exotic: "Exotic",
+      integrated: "Integrated",
+      majorIdeals: "Major Ideals",
+      minorIdeals: "Minor Ideals",
+      bondQuestions: "Bond Questions",
+      veteranPower: "Veteran Power",
+      masterPower: "Master Power",
+      prerequisite: "Prerequisite",
+      tactics: "Tactics",
+      npcBaseFeatures: "Base Features",
+      npcOptionalFeatures: "Optional Features",
+      npcStandaloneFeatures: "Additional NPC Features"
     }
   }
 };
@@ -412,6 +555,7 @@ function formatDamage(damages, L) {
 
 function formatLicense(item, L) {
   if (!item.source && !item.license) return "";
+  if (String(item.source || "").toUpperCase() === "EXOTIC") return L.ui.exotic;
   if (item.source === "GMS" || item.license === "GMS") return "GMS";
   const lic = item.license ?? item.source;
   const ll = item.license_level != null ? ` LL${item.license_level}` : "";
@@ -505,7 +649,8 @@ function buildActionsPage(actions, L, filterFn) {
       const pills = [
         actLabel ? `<span class="cc-meta-pill is-accent">${escapeHtml(actLabel)}</span>` : "",
         act.pilot ? `<span class="cc-meta-pill">${escapeHtml(L.ui.pilotOnly)}</span>` : "",
-        isNpcAction(act) ? `<span class="cc-meta-pill">${escapeHtml(L.ui.npcOnly)}</span>` : ""
+        isNpcAction(act) ? `<span class="cc-meta-pill">${escapeHtml(L.ui.npcOnly)}</span>` : "",
+        expPillHtml(act)
       ]
         .filter(Boolean)
         .join("");
@@ -537,6 +682,7 @@ function buildStatusesPage(statuses, L, typeFilter) {
         <div class="cc-meta-strip">
           <span class="cc-meta-pill is-accent">${escapeHtml(typeLabel)}</span>
           ${excl ? `<span class="cc-meta-pill">${escapeHtml(excl)}</span>` : ""}
+          ${expPillHtml(st)}
         </div>
         ${st.terse ? `<p class="cc-terse"><em>${escapeHtml(st.terse)}</em></p>` : ""}
         ${st.effects ? `<div class="cc-item-detail">${st.effects}</div>` : ""}
@@ -556,6 +702,7 @@ function buildTagsPage(tags) {
       const cleanDesc = (t.description || "").replace(/\{VAL\}/g, "X");
       return `
         <h3>${escapeHtml(cleanName)}</h3>
+        ${t._expansion ? `<div class="cc-meta-strip">${expPillHtml(t)}</div>` : ""}
         <div class="cc-item-detail"><p>${cleanDesc}</p></div>
       `;
     })
@@ -574,6 +721,37 @@ function buildGlossaryPage(glossary) {
     .join("\n");
 }
 
+function formatSubActionsHtml(actions, L) {
+  if (!Array.isArray(actions) || actions.length === 0) return "";
+  return actions
+    .map(
+      (a) => `
+      <div class="cc-sub-card">
+        <strong>${escapeHtml(a.name ?? "")}</strong>
+        ${a.activation ? `<span class="cc-meta-pill is-accent">${escapeHtml(tr(L.activation, a.activation))}</span>` : ""}
+        ${a.trigger ? `<div><em>${escapeHtml(L.ui.trigger)}:</em> ${a.trigger}</div>` : ""}
+        <div>${a.detail ?? a.effect ?? ""}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function formatSubDeployablesHtml(deployables) {
+  if (!Array.isArray(deployables) || deployables.length === 0) return "";
+  return deployables
+    .map(
+      (d) => `
+      <div class="cc-sub-card">
+        <strong>${escapeHtml(d.name ?? "")}</strong>
+        ${d.type ? `<span class="cc-meta-pill">${escapeHtml(d.type)}</span>` : ""}
+        <div>${d.detail ?? ""}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
 function buildFrameBodyHtml(f, mfrId, L) {
   const s = f.stats ?? {};
   const roles = (f.mechtype ?? []).map((r) => tr(L.mechType, r)).join(" / ");
@@ -584,6 +762,8 @@ function buildFrameBodyHtml(f, mfrId, L) {
       <div class="cc-sub-card">
         <strong>${escapeHtml(trItem.name)}</strong>
         <div>${trItem.description ?? ""}</div>
+        ${formatSubActionsHtml(trItem.actions, L)}
+        ${formatSubDeployablesHtml(trItem.deployables)}
       </div>
     `
     )
@@ -596,7 +776,11 @@ function buildFrameBodyHtml(f, mfrId, L) {
       <div class="cc-core-header">${escapeHtml(L.ui.coreSystem)}: <strong>${escapeHtml(cs.name ?? "")}</strong></div>
       ${cs.description ? `<p class="cc-flavor">${cs.description}</p>` : ""}
       ${cs.passive_effect ? `<div class="cc-callout"><strong>${escapeHtml(L.ui.passive)}${cs.passive_name ? ` — ${escapeHtml(cs.passive_name)}` : ""}:</strong> ${cs.passive_effect}</div>` : ""}
+      ${formatSubActionsHtml(cs.passive_actions, L)}
       ${cs.active_effect ? `<div class="cc-callout is-active-core"><strong>${escapeHtml(L.ui.active)}${cs.active_name ? ` — ${escapeHtml(cs.active_name)}` : ""}:</strong> ${cs.active_effect}</div>` : ""}
+      ${formatSubActionsHtml(cs.active_actions, L)}
+      ${formatSubDeployablesHtml(cs.deployables)}
+      ${formatSubDeployablesHtml(cs.active_deployables)}
     </div>
   `
     : "";
@@ -604,8 +788,10 @@ function buildFrameBodyHtml(f, mfrId, L) {
   return `
     <div class="cc-meta-strip">
       ${mfrPillHtml(mfrId)}
+      ${f.variant ? `<span class="cc-meta-pill">${escapeHtml(L.ui.variant)}: ${escapeHtml(f.variant)}</span>` : ""}
       ${roles ? `<span class="cc-meta-pill">${escapeHtml(roles)}</span>` : ""}
       ${mounts ? `<span class="cc-meta-pill">${escapeHtml(L.ui.mounts)}: ${escapeHtml(mounts)}</span>` : ""}
+      ${expPillHtml(f)}
     </div>
     <div class="cc-stat-grid">
       <div class="cc-stat"><span>${L.ui.size}</span><strong>${s.size ?? "-"}</strong></div>
@@ -645,8 +831,14 @@ function buildManufacturerFramesPage(mfr, frames, L) {
 }
 
 function buildWeaponsPage(weapons, tagMap, L, sourceFilter) {
+  const pred =
+    typeof sourceFilter === "function"
+      ? sourceFilter
+      : sourceFilter
+        ? (w) => w.source === sourceFilter
+        : () => true;
   const list = weapons
-    .filter((w) => !sourceFilter || w.source === sourceFilter)
+    .filter(pred)
     .sort((a, b) => (a.license ?? "").localeCompare(b.license ?? "") || (a.license_level ?? 0) - (b.license_level ?? 0) || a.name.localeCompare(b.name));
 
   return list
@@ -684,6 +876,7 @@ function buildWeaponsPage(weapons, tagMap, L, sourceFilter) {
           ${dmgStr ? `<span class="cc-meta-pill">${escapeHtml(dmgStr)}</span>` : ""}
           ${w.sp ? `<span class="cc-meta-pill">${w.sp} ${escapeHtml(L.ui.sp)}</span>` : ""}
           ${licStr ? mfrPillHtml(w.source, licStr) : ""}
+          ${expPillHtml(w)}
         </div>
         ${formatTagChips(w.tags, tagMap)}
         ${w.effect ? `<div class="cc-item-detail">${w.effect}</div>` : ""}
@@ -699,8 +892,14 @@ function buildWeaponsPage(weapons, tagMap, L, sourceFilter) {
 }
 
 function buildSystemsPage(systems, tagMap, L, sourceFilter) {
+  const pred =
+    typeof sourceFilter === "function"
+      ? sourceFilter
+      : sourceFilter
+        ? (s) => s.source === sourceFilter
+        : () => true;
   const list = systems
-    .filter((s) => !sourceFilter || s.source === sourceFilter)
+    .filter(pred)
     .sort((a, b) => (a.license ?? "").localeCompare(b.license ?? "") || (a.license_level ?? 0) - (b.license_level ?? 0) || a.name.localeCompare(b.name));
 
   return list
@@ -737,6 +936,7 @@ function buildSystemsPage(systems, tagMap, L, sourceFilter) {
           ${sys.type ? `<span class="cc-meta-pill is-accent">${escapeHtml(tr(L.systemType, sys.type))}</span>` : ""}
           ${sys.sp != null ? `<span class="cc-meta-pill">${sys.sp} ${escapeHtml(L.ui.sp)}</span>` : ""}
           ${licStr ? mfrPillHtml(sys.source, licStr) : ""}
+          ${expPillHtml(sys)}
         </div>
         ${formatTagChips(sys.tags, tagMap)}
         ${sys.effect ? `<div class="cc-item-detail">${sys.effect}</div>` : ""}
@@ -759,6 +959,7 @@ function buildModsPage(mods, tagMap, L) {
           <span class="cc-meta-pill is-accent">${m.sp ?? 0} ${escapeHtml(L.ui.sp)}</span>
           ${allowed ? `<span class="cc-meta-pill">${escapeHtml(L.ui.allowedTypes)}: ${escapeHtml(allowed)}</span>` : ""}
           ${licStr ? mfrPillHtml(m.source, licStr) : ""}
+          ${expPillHtml(m)}
         </div>
         ${formatTagChips(m.tags, tagMap)}
         ${m.effect ? `<div class="cc-item-detail">${m.effect}</div>` : ""}
@@ -776,6 +977,7 @@ function buildCoreBonusesPage(coreBonuses, L) {
       <div class="cc-meta-strip">
         ${mfrPillHtml(cb.source)}
         <span class="cc-meta-pill">${escapeHtml(L.ui.coreBonus)}</span>
+        ${expPillHtml(cb)}
       </div>
       ${cb.effect ? `<div class="cc-item-detail">${cb.effect}</div>` : ""}
       ${cb.mounted_effect ? `<div class="cc-callout">${cb.mounted_effect}</div>` : ""}
@@ -838,10 +1040,128 @@ function buildBackgroundsPage(backgrounds) {
     .map(
       (bg) => `
       <h3>${escapeHtml(bg.name)}</h3>
+      ${bg._expansion ? `<div class="cc-meta-strip">${expPillHtml(bg)}</div>` : ""}
       ${bg.description ? `<div class="cc-item-detail">${bg.description}</div>` : ""}
     `
     )
     .join("\n");
+}
+
+function buildBondsPage(bonds, L) {
+  const sorted = [...bonds].sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt"));
+  return sorted
+    .map((b) => {
+      const majorHtml =
+        Array.isArray(b.major_ideals) && b.major_ideals.length
+          ? `<div class="cc-sub-card"><strong>${escapeHtml(L.ui.majorIdeals)}</strong><ul class="cc-bond-list">${b.major_ideals.map((i) => `<li>${i}</li>`).join("")}</ul></div>`
+          : "";
+      const minorHtml =
+        Array.isArray(b.minor_ideals) && b.minor_ideals.length
+          ? `<div class="cc-sub-card"><strong>${escapeHtml(L.ui.minorIdeals)}</strong><ul class="cc-bond-list">${b.minor_ideals.map((i) => `<li>${i}</li>`).join("")}</ul></div>`
+          : "";
+      const questionsHtml =
+        Array.isArray(b.questions) && b.questions.length
+          ? `<details class="cc-lore-details"><summary>${escapeHtml(L.ui.bondQuestions)}</summary>${b.questions
+              .map(
+                (q) =>
+                  `<div class="cc-bond-question"><p><strong>${escapeHtml(q.question ?? "")}</strong></p>${
+                    Array.isArray(q.options) && q.options.length
+                      ? `<ul class="cc-bond-list">${q.options.map((o) => `<li>${o}</li>`).join("")}</ul>`
+                      : ""
+                  }</div>`
+              )
+              .join("")}</details>`
+          : "";
+
+      const powersHtml = (b.powers ?? [])
+        .map((p) => {
+          const pills = [
+            p.master ? `<span class="cc-meta-pill is-accent">${escapeHtml(L.ui.masterPower)}</span>` : "",
+            p.veteran ? `<span class="cc-meta-pill is-accent">${escapeHtml(L.ui.veteranPower)}</span>` : "",
+            p.frequency ? `<span class="cc-meta-pill">${escapeHtml(p.frequency)}</span>` : "",
+            expPillHtml(b)
+          ]
+            .filter(Boolean)
+            .join("");
+
+          return `
+            <h3>${escapeHtml(b.name)} — ${escapeHtml(p.name ?? "")}</h3>
+            ${pills ? `<div class="cc-meta-strip">${pills}</div>` : ""}
+            ${p.prerequisite ? `<div class="cc-callout"><strong>${escapeHtml(L.ui.prerequisite)}:</strong> ${p.prerequisite}</div>` : ""}
+            ${p.description ? `<div class="cc-item-detail">${p.description}</div>` : ""}
+          `;
+        })
+        .join("\n");
+
+      return `
+        <h2 class="cc-talent-header">${escapeHtml(b.name)}</h2>
+        <div class="cc-talent-intro">
+          ${b._expansion ? `<div class="cc-meta-strip">${expPillHtml(b)}</div>` : ""}
+          ${majorHtml}
+          ${minorHtml}
+          ${questionsHtml}
+        </div>
+        ${powersHtml}
+      `;
+    })
+    .join("\n");
+}
+
+function buildNpcTemplatesPage(templates, features, L) {
+  const featById = new Map(features.map((f) => [f.id, f]));
+  const usedIds = new Set();
+
+  const renderFeatCard = (feat) => {
+    if (!feat) return "";
+    usedIds.add(feat.id);
+    return `
+      <div class="cc-sub-card">
+        <strong>${escapeHtml(feat.name ?? feat.id)}</strong>
+        ${feat.type ? `<span class="cc-meta-pill">${escapeHtml(feat.type)}</span>` : ""}
+        ${feat.trigger ? `<div><em>${escapeHtml(L.ui.trigger)}:</em> ${feat.trigger}</div>` : ""}
+        ${feat.effect ? `<div>${feat.effect}</div>` : ""}
+        ${!feat.effect && feat.description ? `<div>${feat.description}</div>` : ""}
+      </div>
+    `;
+  };
+
+  const templatesHtml = [...templates]
+    .sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt"))
+    .map((tpl) => {
+      const baseHtml = (tpl.base_features ?? []).map((id) => renderFeatCard(featById.get(id))).join("");
+      const optHtml = (tpl.optional_features ?? []).map((id) => renderFeatCard(featById.get(id))).join("");
+      return `
+        <h3>${escapeHtml(tpl.name)}</h3>
+        ${tpl._expansion ? `<div class="cc-meta-strip"><span class="cc-meta-pill is-accent">${escapeHtml(L.ui.npcOnly)}</span>${expPillHtml(tpl)}</div>` : ""}
+        ${tpl.description ? `<div class="cc-item-detail">${tpl.description}</div>` : ""}
+        ${tpl.tactics ? `<div class="cc-callout"><strong>${escapeHtml(L.ui.tactics)}:</strong> ${tpl.tactics}</div>` : ""}
+        ${baseHtml ? `<div class="cc-sub-label">${escapeHtml(L.ui.npcBaseFeatures)}</div>${baseHtml}` : ""}
+        ${optHtml ? `<div class="cc-sub-label">${escapeHtml(L.ui.npcOptionalFeatures)}</div>${optHtml}` : ""}
+      `;
+    })
+    .join("\n");
+
+  const standalone = features.filter((f) => !usedIds.has(f.id));
+  const standaloneHtml = standalone.length
+    ? `<hr /><h2>${escapeHtml(L.ui.npcStandaloneFeatures)}</h2>` +
+      standalone
+        .map(
+          (f) => `
+          <h3>${escapeHtml(f.name ?? f.id)}</h3>
+          <div class="cc-meta-strip">
+            <span class="cc-meta-pill is-accent">${escapeHtml(L.ui.npcOnly)}</span>
+            ${f.type ? `<span class="cc-meta-pill">${escapeHtml(f.type)}</span>` : ""}
+            ${expPillHtml(f)}
+          </div>
+          ${f.trigger ? `<div class="cc-callout"><strong>${escapeHtml(L.ui.trigger)}:</strong> ${f.trigger}</div>` : ""}
+          ${f.effect ? `<div class="cc-item-detail">${f.effect}</div>` : ""}
+          ${f.description ? `<p class="cc-flavor">${f.description}</p>` : ""}
+        `
+        )
+        .join("\n")
+    : "";
+
+  return templatesHtml + standaloneHtml;
 }
 
 function buildPilotGearPage(gear, tagMap, L) {
@@ -855,6 +1175,7 @@ function buildPilotGearPage(gear, tagMap, L) {
           <span class="cc-meta-pill is-accent">${escapeHtml(tr(L.pilotGearType, g.type))}</span>
           ${rangeStr ? `<span class="cc-meta-pill">${escapeHtml(rangeStr)}</span>` : ""}
           ${dmgStr ? `<span class="cc-meta-pill">${escapeHtml(dmgStr)}</span>` : ""}
+          ${expPillHtml(g)}
         </div>
         ${formatTagChips(g.tags, tagMap)}
         ${g.effect ? `<div class="cc-item-detail">${g.effect}</div>` : ""}
@@ -869,6 +1190,7 @@ function buildDowntimePage(downtime, L) {
     .map(
       (dt) => `
       <h3>${escapeHtml(dt.name)}</h3>
+      ${dt._expansion ? `<div class="cc-meta-strip">${expPillHtml(dt)}</div>` : ""}
       ${dt.terse ? `<p class="cc-terse"><em>${escapeHtml(dt.terse)}</em></p>` : ""}
       ${dt.detail ? `<div class="cc-item-detail">${dt.detail}</div>` : ""}
     `
@@ -884,6 +1206,7 @@ function buildReservesPage(reserves) {
       <div class="cc-meta-strip">
         ${r.type ? `<span class="cc-meta-pill is-accent">${escapeHtml(r.type)}</span>` : ""}
         ${r.label && r.label !== r.type ? `<span class="cc-meta-pill">${escapeHtml(r.label)}</span>` : ""}
+        ${expPillHtml(r)}
       </div>
       ${r.description ? `<div class="cc-item-detail">${r.description}</div>` : ""}
     `
@@ -914,6 +1237,7 @@ function buildEnvironmentsPage(envs) {
     .map(
       (e) => `
       <h3>${escapeHtml(e.name)}</h3>
+      ${e._expansion ? `<div class="cc-meta-strip">${expPillHtml(e)}</div>` : ""}
       ${e.description ? `<div class="cc-item-detail">${e.description}</div>` : ""}
     `
     )
@@ -967,12 +1291,25 @@ export async function loadLancerCompendioDocuments(options = {}) {
     "weapons"
   ];
 
-  const [rawCollections, ldLocalePt, glossaryPt, srdEn, srdPt] = await Promise.all([
+  const [rawCollections, ldLocalePt, glossaryPt, srdEn, srdPt, loadedExpansions] = await Promise.all([
     Promise.all(dataFiles.map((name) => readJson(`lancer-data/${name}.json`))),
     isPt ? readJson("compcon-locales/lancer-data/pt_BR.json") : Promise.resolve({}),
     isPt ? readJson("compcon-locales/lancer-data/glossary_pt_BR.json") : Promise.resolve(null),
     readJson("compcon-locales/lancer-srd/en.json"),
-    isPt ? readJson("compcon-locales/lancer-srd/pt_BR.json") : Promise.resolve({})
+    isPt ? readJson("compcon-locales/lancer-srd/pt_BR.json") : Promise.resolve({}),
+    Promise.all(
+      EXPANSIONS.map(async (exp) => {
+        const [expFiles, expLocale] = await Promise.all([
+          Promise.all(exp.files.map((f) => readJson(`expansions/${exp.id}/${f}.json`))),
+          isPt ? readJson(`compcon-locales/${exp.id}/pt_BR.json`) : Promise.resolve({})
+        ]);
+        const collections = {};
+        exp.files.forEach((f, idx) => {
+          collections[f] = expFiles[idx];
+        });
+        return { exp, collections, localeDict: expLocale || {} };
+      })
+    )
   ]);
 
   const raw = {};
@@ -983,24 +1320,83 @@ export async function loadLancerCompendioDocuments(options = {}) {
   const dict = isPt ? ldLocalePt : {};
   const srdDict = isPt ? srdPt : srdEn;
 
-  const actions = localizeCollection("actions", raw.actions, dict);
-  const backgrounds = localizeCollection("backgrounds", raw.backgrounds, dict);
-  const coreBonuses = localizeCollection("core_bonuses", raw.core_bonuses, dict);
-  const downtime = localizeCollection("downtime_actions", raw.downtime_actions, dict);
-  const environments = localizeCollection("environments", raw.environments, dict);
-  const frames = localizeCollection("frames", raw.frames, dict);
-  const manufacturers = localizeCollection("manufacturers", raw.manufacturers, dict);
-  const mods = localizeCollection("mods", raw.mods, dict);
-  const pilotGear = localizeCollection("pilot_gear", raw.pilot_gear, dict);
-  const reserves = localizeCollection("reserves", raw.reserves, dict);
-  const sitreps = localizeCollection("sitreps", raw.sitreps, dict);
-  const skills = localizeCollection("skills", raw.skills, dict);
-  const statuses = localizeCollection("statuses", raw.statuses, dict);
-  const systems = localizeCollection("systems", raw.systems, dict);
-  const tables = localizeCollection("tables", raw.tables, dict);
-  const tags = localizeCollection("tags", raw.tags, dict);
-  const talents = localizeCollection("talents", raw.talents, dict);
-  const weapons = localizeCollection("weapons", raw.weapons, dict);
+  const dedupeById = (arr) => {
+    const seen = new Set();
+    return arr.filter((item) => {
+      if (!item?.id) return true;
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
+  };
+
+  const merged = {
+    actions: localizeCollection("actions", raw.actions, dict),
+    backgrounds: localizeCollection("backgrounds", raw.backgrounds, dict),
+    bonds: [],
+    core_bonuses: localizeCollection("core_bonuses", raw.core_bonuses, dict),
+    downtime_actions: localizeCollection("downtime_actions", raw.downtime_actions, dict),
+    environments: localizeCollection("environments", raw.environments, dict),
+    frames: localizeCollection("frames", raw.frames, dict),
+    manufacturers: localizeCollection("manufacturers", raw.manufacturers, dict),
+    mods: localizeCollection("mods", raw.mods, dict),
+    npc_features: [],
+    npc_templates: [],
+    pilot_gear: localizeCollection("pilot_gear", raw.pilot_gear, dict),
+    reserves: localizeCollection("reserves", raw.reserves, dict),
+    sitreps: localizeCollection("sitreps", raw.sitreps, dict),
+    skills: localizeCollection("skills", raw.skills, dict),
+    statuses: localizeCollection("statuses", raw.statuses, dict),
+    systems: localizeCollection("systems", raw.systems, dict),
+    tables: localizeCollection("tables", raw.tables, dict),
+    tags: localizeCollection("tags", raw.tags, dict),
+    talents: localizeCollection("talents", raw.talents, dict),
+    weapons: localizeCollection("weapons", raw.weapons, dict)
+  };
+
+  for (const { exp, collections, localeDict } of loadedExpansions) {
+    const combinedDict = isPt ? { ...dict, ...localeDict } : {};
+    for (const [colName, items] of Object.entries(collections)) {
+      if (!Array.isArray(items) || !(colName in merged)) continue;
+      const localized = localizeCollection(colName, items, combinedDict).map((item) => ({
+        ...item,
+        _expansion: exp.shortLabel
+      }));
+      if (colName === "actions") {
+        for (const act of localized) {
+          if (act.activation === "Downtime") {
+            merged.downtime_actions.push(act);
+          } else {
+            merged.actions.push(act);
+          }
+        }
+      } else {
+        merged[colName].push(...localized);
+      }
+    }
+  }
+
+  const actions = dedupeById(merged.actions);
+  const backgrounds = dedupeById(merged.backgrounds);
+  const bonds = dedupeById(merged.bonds);
+  const coreBonuses = dedupeById(merged.core_bonuses);
+  const downtime = dedupeById(merged.downtime_actions);
+  const environments = dedupeById(merged.environments);
+  const frames = dedupeById(merged.frames);
+  const manufacturers = dedupeById(merged.manufacturers);
+  const mods = dedupeById(merged.mods);
+  const npcFeatures = dedupeById(merged.npc_features);
+  const npcTemplates = dedupeById(merged.npc_templates);
+  const pilotGear = dedupeById(merged.pilot_gear);
+  const reserves = dedupeById(merged.reserves);
+  const sitreps = dedupeById(merged.sitreps);
+  const skills = dedupeById(merged.skills);
+  const statuses = dedupeById(merged.statuses);
+  const systems = dedupeById(merged.systems);
+  const tables = dedupeById(merged.tables);
+  const tags = dedupeById(merged.tags);
+  const talents = dedupeById(merged.talents);
+  const weapons = dedupeById(merged.weapons);
   const glossary = isPt && Array.isArray(glossaryPt) ? glossaryPt : raw.glossary ?? [];
 
   const tagMap = new Map(tags.map((t) => [t.id, t]));
@@ -1141,6 +1537,19 @@ export async function loadLancerCompendioDocuments(options = {}) {
 
   // 5. Armas, Sistemas, Mods & Bônus de Núcleo
   const mfrIds = manufacturers.map((m) => m.id);
+  const mfrIdSet = new Set(mfrIds);
+  const exoticWeaponsHtml =
+    `<h2>${isPt ? "Armas Exóticas" : "Exotic Weapons"}</h2>` +
+    buildWeaponsPage(weapons, tagMap, L, (w) => String(w.source || "").toUpperCase() === "EXOTIC") +
+    `<hr /><h2>${isPt ? "Armas Integradas e de Talentos" : "Integrated & Talent Weapons"}</h2>` +
+    buildWeaponsPage(weapons, tagMap, L, (w) => !mfrIdSet.has(w.source) && String(w.source || "").toUpperCase() !== "EXOTIC");
+
+  const exoticSystemsHtml =
+    `<h2>${isPt ? "Sistemas Exóticos" : "Exotic Systems"}</h2>` +
+    buildSystemsPage(systems, tagMap, L, (s) => String(s.source || "").toUpperCase() === "EXOTIC") +
+    `<hr /><h2>${isPt ? "Sistemas de Talentos e Integrados" : "Talent & Integrated Systems"}</h2>` +
+    buildSystemsPage(systems, tagMap, L, (s) => !mfrIdSet.has(s.source) && String(s.source || "").toUpperCase() !== "EXOTIC");
+
   const secEquipment = {
     id: "comp-equipment",
     name: isPt ? "Compêndio — Armas, Sistemas e Bônus" : "Compendium — Weapons, Systems & Core Bonuses",
@@ -1149,28 +1558,41 @@ export async function loadLancerCompendioDocuments(options = {}) {
       ...mfrIds.map((id, i) =>
         mkPage(`weapons-${id.toLowerCase()}`, `${isPt ? "Armas" : "Weapons"} — ${id}`, buildWeaponsPage(weapons, tagMap, L, id), (i + 1) * 100, mfrColorOf(id))
       ),
+      mkPage(
+        "weapons-exotic",
+        isPt ? "Armas — Exóticas e Integradas" : "Weapons — Exotic & Integrated",
+        exoticWeaponsHtml,
+        900
+      ),
       ...mfrIds.map((id, i) =>
         mkPage(`systems-${id.toLowerCase()}`, `${isPt ? "Sistemas" : "Systems"} — ${id}`, buildSystemsPage(systems, tagMap, L, id), 1000 + (i + 1) * 100, mfrColorOf(id))
+      ),
+      mkPage(
+        "systems-exotic",
+        isPt ? "Sistemas — Exóticos e de Talentos" : "Systems — Exotic & Talent",
+        exoticSystemsHtml,
+        1900
       ),
       mkPage("mods-all", isPt ? "Modificações de Arma" : "Weapon Mods", buildModsPage(mods, tagMap, L), 2000),
       mkPage("core-bonuses", isPt ? "Bônus de Núcleo" : "Core Bonuses", buildCoreBonusesPage(coreBonuses, L), 2100)
     ]
   };
 
-  // 6. Piloto: Talentos, Gatilhos, Antecedentes e Equipamento
+  // 6. Piloto: Talentos, Vínculos, Gatilhos, Antecedentes e Equipamento
   const secPilot = {
     id: "comp-pilot",
     name: isPt ? "Compêndio — Piloto e Talentos" : "Compendium — Pilot & Talents",
     sort: 600000,
     pages: [
       mkPage("pilot-talents", isPt ? "Talentos" : "Talents", buildTalentsPage(talents, L), 100),
+      mkPage("pilot-bonds", isPt ? "Vínculos (Bonds)" : "Bonds", buildBondsPage(bonds, L), 150),
       mkPage("pilot-skills", isPt ? "Gatilhos de Perícia" : "Skill Triggers", buildSkillsPage(skills), 200),
       mkPage("pilot-backgrounds", isPt ? "Antecedentes" : "Backgrounds", buildBackgroundsPage(backgrounds), 300),
       mkPage("pilot-gear", isPt ? "Equipamentos de Piloto" : "Pilot Gear", buildPilotGearPage(pilotGear, tagMap, L), 400)
     ]
   };
 
-  // 7. Missões, Recesso, Reservas, Sitreps e Ambientes
+  // 7. Missões, Recesso, Reservas, Sitreps, Ambientes e Modelos de PNJ
   const secMissions = {
     id: "ref-missions",
     name: isPt ? "Missões — Recesso, Reservas e Sitreps" : "Missions — Downtime, Reserves & Sitreps",
@@ -1179,7 +1601,13 @@ export async function loadLancerCompendioDocuments(options = {}) {
       mkPage("missions-downtime", isPt ? "Ações de Recesso" : "Downtime Actions", buildDowntimePage(downtime, L), 100),
       mkPage("missions-reserves", isPt ? "Reservas" : "Reserves", buildReservesPage(reserves), 200),
       mkPage("missions-sitreps", isPt ? "Sitreps (Missões de Combate)" : "Sitreps", buildSitrepsPage(sitreps, L), 300),
-      mkPage("missions-environments", isPt ? "Ambientes" : "Environments", buildEnvironmentsPage(environments), 400)
+      mkPage("missions-environments", isPt ? "Ambientes" : "Environments", buildEnvironmentsPage(environments), 400),
+      mkPage(
+        "missions-npc-templates",
+        isPt ? "Modelos e Recursos de PNJ" : "NPC Templates & Features",
+        buildNpcTemplatesPage(npcTemplates, npcFeatures, L),
+        500
+      )
     ]
   };
 

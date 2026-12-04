@@ -1930,6 +1930,38 @@
   color: var(--cc-primary);
 }
 
+.cc-meta-pill.is-exotic {
+  background: #00695c;
+  border-color: #00695c;
+  color: #ffffff;
+}
+
+.cc-meta-pill.is-expansion {
+  background: var(--cc-surface-alt);
+  border-color: var(--cc-border-strong);
+  color: var(--cc-text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cc-bond-list {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+
+.cc-bond-list li {
+  margin: 3px 0;
+}
+
+.cc-bond-question {
+  margin: 8px 0 6px;
+}
+
+.cc-bond-question p {
+  margin: 0 0 4px;
+}
+
 .cc-tag-row {
   display: flex;
   flex-wrap: wrap;
