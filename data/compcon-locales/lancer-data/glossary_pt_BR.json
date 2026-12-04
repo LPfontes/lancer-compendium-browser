@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Armadura",
+    "description": "A ARMADURA de um mecha reduz todo o dano recebido nessa quantidade, excluindo alguns tipos especiais de dano. A ARMADURA depende principalmente do CHASSI do seu mecha e nunca ultrapassa 4."
+  },
+  {
+    "name": "Pontos de Sistema (PS)",
+    "description": "Os CHASSIS de mecha também possuem uma quantidade fixa de PONTOS DE SISTEMA (PS). Os PS podem ser gastos para adicionar sistemas extras ao seu mecha, e algumas armas mais pesadas exigem tanto encaixes quanto PS. Você não pode adicionar sistemas que ultrapassem seus PS disponíveis. O BRIO do piloto (metade do seu Nível de Licença, arredondado para cima) é somado aos PS totais, e você recebe +1 PS a cada 2 pontos em SISTEMAS."
+  },
+  {
+    "name": "Dano Bônus",
+    "description": "Dano adicional — cinético, energético ou explosivo — somado a ataques corpo a corpo ou à distância. Ataques que tenham mais de um personagem como alvo causam apenas metade do dano bônus."
+  },
+  {
+    "name": "Personagem",
+    "description": "Um personagem jogador (PJ), personagem não jogador (PNJ) ou qualquer outra entidade capaz de agir (ou reagir) de forma independente, como DRONES."
+  },
+  {
+    "name": "Dano",
+    "description": "O dano sofrido é subtraído dos Pontos de Vida (PV) e pode ser cinético, explosivo, energético ou de queimadura."
+  },
+  {
+    "name": "Defesa-E",
+    "description": "A DEFESA-E representa o quão difícil é para armas e sistemas eletrônicos ou guiados acertarem você."
+  },
+  {
+    "name": "Evasão",
+    "description": "A EVASÃO representa o quão difícil é para ataques corpo a corpo e à distância acertarem você."
+  },
+  {
+    "name": "Brio",
+    "description": "Metade do Nível de Licença (NL) de um personagem (arredondado para cima), representando sua experiência em combate. O BRIO fornece bônus para diversas rolagens e atributos."
+  },
+  {
+    "name": "Calor",
+    "description": "O calor sofrido por um alvo representa sobrecarga nos sistemas internos e na blindagem do reator. Ele preenche a CAPACIDADE DE CALOR. O calor ignora ARMADURA e não conta como dano."
+  },
+  {
+    "name": "Capacidade de Calor",
+    "description": "Seu mecha pode sofrer calor por ataques tecnológicos e por alguns de seus próprios sistemas. Se acumular mais calor do que sua CAPACIDADE DE CALOR, ele superaquece. Mechas também possuem ESTRESSE, semelhante à ESTRUTURA — ao exceder a CAPACIDADE DE CALOR, sofrem 1 de ESTRESSE e zeram o calor excedente, devendo realizar um teste de superaquecimento com consequências baseadas na rolagem. A maioria dos mechas possui 4 de ESTRESSE e sofre fusão do reator ao chegar a 0.<br><br>Se um personagem sem CAPACIDADE DE CALOR receber calor, ele sofre uma quantidade equivalente de dano energético."
+  },
+  {
+    "name": "Pontos de Vida (PV)",
+    "description": "A quantidade de dano que um piloto pode sofrer antes de ficar CAÍDO E APAGADO, e a quantidade de dano que um mecha pode sofrer antes de receber dano de estrutura. Quando um mecha chega a 0 PV, ele sofre 1 ponto de dano de estrutura e seus PV são restaurados, exigindo um teste de dano de estrutura com consequências baseadas na rolagem. A maioria dos mechas possui 4 de ESTRUTURA e é destruída ao chegar a 0."
+  },
+  {
+    "name": "Imunidade",
+    "description": "Personagens com IMUNIDADE ignoram todo o dano e todos os efeitos daquilo a que são imunes."
+  },
+  {
+    "name": "Alcance",
+    "description": "A distância máxima (em espaços) na qual uma arma pode ser usada para ataques à distância, medida a partir do personagem atacante."
+  },
+  {
+    "name": "Capacidade de Reparos",
+    "description": "REPAROS são um recurso usado para recuperar PV e consertar sistemas danificados do seu mecha. Se os REPAROS acabarem, você não poderá mais recuperar PV ou consertar sistemas em campo."
+  },
+  {
+    "name": "Resistência",
+    "description": "Personagens com RESISTÊNCIA reduzem pela metade o dano, o calor ou um tipo específico de dano, após aplicar a ARMADURA. RESISTÊNCIAS ao mesmo tipo de dano não se acumulam."
+  },
+  {
+    "name": "Valor de Salvamento",
+    "description": "Quando você força outro personagem a fazer um salvamento, ele precisa igualar ou superar o VALOR DE SALVAMENTO do seu mecha ou sofrer as consequências."
+  },
+  {
+    "name": "Estresse",
+    "description": "Todos os mechas de PJs (e alguns PNJs) possuem uma quantidade de ESTRESSE — normalmente 4 para PJs. É a quantidade de estresse que podem suportar antes de sofrer uma fusão do reator. Quando um mecha ultrapassa sua CAPACIDADE DE CALOR, sofre 1 de estresse e faz um teste de superaquecimento."
+  },
+  {
+    "name": "Estrutura",
+    "description": "Todos os mechas de PJs (e alguns PNJs) possuem uma quantidade de ESTRUTURA — normalmente 4 para PJs. É a quantidade de dano de estrutura que podem suportar antes de serem destruídos. Quando um mecha chega a 0 PV, sofre 1 de dano de estrutura e faz um teste de estrutura."
+  },
+  {
+    "name": "Sensores",
+    "description": "Os SENSORES representam a distância máxima (em espaços) na qual um mecha pode detectar inimigos, usar sistemas tecnológicos e fazer ataques tecnológicos. Se um personagem estiver dentro dos seus SENSORES e não estiver Escondido, você sabe que ele está lá — mesmo sem vê-lo diretamente."
+  },
+  {
+    "name": "Tamanho",
+    "description": "Todos os mechas, personagens e objetos no campo de batalha têm um TAMANHO que indica quantos espaços de grade ocupam em cada lado (arredondado para cima para 1 quando menor; portanto, TAMANHO 1/2 e TAMANHO 1 ocupam 1 espaço). TAMANHO é uma medida abstrata do espaço que um personagem controla ao redor de si. Humanos e os menores mechas têm TAMANHO 1/2; a maioria dos mechas tem TAMANHO 1, podendo chegar até TAMANHO 3."
+  },
+  {
+    "name": "Velocidade",
+    "description": "A VELOCIDADE do mecha determina quantos espaços você pode se mover no seu turno ao realizar um movimento padrão ou IMPULSIONAR."
+  },
+  {
+    "name": "Ataque Tecnológico",
+    "description": "Você soma o ATAQUE TECNOLÓGICO do seu mecha como bônus (no lugar do BRIO) ao realizar ataques de guerra eletrônica."
+  },
+  {
+    "name": "Ameaça",
+    "description": "A distância máxima na qual ataques corpo a corpo e reações de RETALIAR podem ser realizados com uma arma, medida a partir do atacante. Todas as armas têm AMEAÇA 1, salvo indicação em contrário."
+  },
+  {
+    "name": "Linha",
+    "description": "Equipamentos com padrão de ataque em LINHA afetam todos os alvos em uma linha reta de X espaços de comprimento. Faz-se uma rolagem de ataque separada para cada alvo, mas o dano é rolado uma única vez e o dano bônus é reduzido pela metade se mais de um personagem for afetado. Para habilidades que peçam escolher um alvo dentro do ALCANCE, este equipamento pode escolher qualquer alvo atingível pelo padrão.<br><br>Além disso, alguns ataques de LINHA, CONE, EMANAÇÃO e EXPLOSÃO listam um ALCANCE. Nesses casos, o ponto de origem do ataque pode ser traçado a partir de qualquer ponto dentro do alcance especificado e da linha de visão. Por exemplo, um ataque com Linha 5 e Alcance 10 afeta uma área de LINHA 5 a partir de qualquer ponto dentro de ALCANCE 10."
+  },
+  {
+    "name": "Cone",
+    "description": "Equipamentos com padrão de ataque em CONE afetam personagens dentro de um cone de X espaços de comprimento e X espaços de largura na extremidade mais distante, começando com 1 espaço de largura. Faz-se uma rolagem de ataque separada para cada alvo, mas o dano é rolado uma única vez e o dano bônus é reduzido pela metade se mais de um personagem for afetado.<br><br>Quando um ataque de CONE também listar um ALCANCE, o ponto de origem do cone pode ser traçado a partir de qualquer ponto dentro do alcance especificado e da linha de visão."
+  },
+  {
+    "name": "Explosão",
+    "description": "Equipamentos com padrão de ataque de EXPLOSÃO afetam personagens em um raio de X espaços, centrado em um ponto dentro do ALCANCE e da linha de visão. Cobertura e linha de visão para o ataque são calculadas a partir do centro da explosão, e não da posição do atacante. Faz-se uma rolagem de ataque separada para cada alvo, mas o dano é rolado uma única vez e o dano bônus é reduzido pela metade se múltiplos personagens forem afetados."
+  },
+  {
+    "name": "Emanação",
+    "description": "Equipamentos com padrão de ataque de EMANAÇÃO afetam personagens em um raio de X espaços centrado no espaço ocupado pelo usuário (ou alvo), incluindo-o. Se a Emanação for um ataque, o usuário não é afetado salvo indicação em contrário. Cobertura e linha de visão são calculadas a partir do personagem. Se um efeito de EMANAÇÃO for contínuo, ele se move junto com o personagem no centro. Faz-se uma rolagem de ataque separada para cada alvo, mas o dano é rolado uma única vez e o dano bônus é reduzido pela metade se múltiplos personagens forem afetados."
+  },
+  {
+    "name": "Movimento Involuntário",
+    "description": "Quando personagens são empurrados, puxados ou arremessados em determinada direção, chama-se movimento involuntário. Ele força o personagem afetado a se mover em linha reta na direção especificada. Durante movimento involuntário, mechas não provocam reações nem engajamento (salvo indicação em contrário), mas ainda são bloqueados por obstruções."
+  },
+  {
+    "name": "Terreno Difícil",
+    "description": "Todo movimento através de terreno difícil ocorre à metade da velocidade — cada espaço de terreno difícil custa 2 espaços de movimento."
+  },
+  {
+    "name": "Terreno Perigoso",
+    "description": "Quando um personagem termina seu turno em terreno perigoso ou entra nele pela primeira vez em uma rodada, deve fazer um teste de ENGENHARIA. Em caso de falha, sofre 5 de dano — cinético, energético, explosivo ou de queimadura, conforme o perigo. Cada personagem faz esse teste no máximo uma vez por rodada."
+  },
+  {
+    "name": "Levantar e Arrastar",
+    "description": "Mechas podem arrastar personagens ou objetos de até o dobro do seu TAMANHO, mas ficam LENTOS enquanto o fazem. Também podem erguer personagens ou objetos de TAMANHO igual ou menor acima da cabeça, mas ficam IMOBILIZADOS enquanto o fazem. Enquanto arrastam ou erguem algo, personagens não podem usar reações. Pilotos a pé seguem as mesmas regras, mas não podem arrastar ou erguer nada acima de TAMANHO 1/2.<br><br>Enquanto voam, mechas não podem carregar personagens ou objetos com TAMANHO total superior a 1/2."
+  },
+  {
+    "name": "Pulando e Escalando",
+    "description": "Personagens com pernas podem pular no lugar do movimento padrão: horizontalmente por metade da sua Velocidade em linha reta (ignorando obstruções no solo como fossos ou fendas) ou verticalmente 1 espaço adjacente e subindo uma altura igual ao seu TAMANHO. Personagens que terminarem o salto no ar caem automaticamente ao final do movimento.<br><br>Assim como em terreno difícil, escalar ocorre à metade da VELOCIDADE normal (cada espaço custa 2 espaços de movimento). Um teste de CASCO ou AGILIDADE pode ser exigido em superfícies muito difíceis."
+  },
+  {
+    "name": "Queda / Dano de Queda",
+    "description": "Salvo indicação em contrário, personagens começam a cair no final do turno atual e continuam caindo no final de cada turno seguinte. Sofrem 3 de dano cinético Perfurante (PF) a cada 3 espaços caídos, até o máximo de 9. Cair conta como movimento involuntário."
+  },
+  {
+    "name": "Gravidade Zero",
+    "description": "Mechas operando debaixo d'água, em gravidade zero ou no espaço ficam LENTOS a menos que possuam um sistema de propulsão ou voo; entretanto, não caem e podem voar ao se moverem independentemente de possuírem um sistema de voo."
+  },
+  {
+    "name": "Voo / Pairar",
+    "description": "Personagens voando podem se mover vertical e horizontalmente até sua VELOCIDADE, precisando mover-se pelo menos 1 espaço no turno ou começam a cair. O movimento de voo deve seguir em linha reta, mas ações de movimento adicionais (como IMPULSIONAR) podem mudar de direção.<br><br>Personagens voando têm IMUNIDADE a PROSTRADO, mas começam a cair se ficarem IMOBILIZADOS, ATORDOADOS ou impedidos de se mover, ou se falharem em um salvamento de AGILIDADE ao sofrer dano de estrutura ou estresse.<br><br>PAIRAR é uma forma avançada de VOO: personagens que pairam não precisam se mover em linha reta e podem permanecer parados no ar sem cair."
+  },
+  {
+    "name": "Teletransporte",
+    "description": "Personagens devem iniciar e terminar um teletransporte em uma superfície onde possam se mover normalmente (quem não voa não pode se teletransportar no ar). O teletransporte ignora obstruções, não exige linha de visão, ignora engajamento e não provoca reações, mas ainda conta como movimento (sendo afetado por condições como IMOBILIZADO) e conta sempre como 1 espaço movido. Se o espaço de destino já estiver ocupado, o teletransporte falha."
+  },
+  {
+    "name": "Acertos Críticos",
+    "description": "Um resultado 20 ou mais em um ataque corpo a corpo ou à distância causa um acerto crítico. Em um acerto crítico, todos os dados de dano são rolados duas vezes (incluindo dano bônus) e você escolhe os maiores resultados de cada fonte de dano. Por exemplo, um ataque de 2d6 rola 4d6 e utiliza os dois maiores valores."
+  },
+  {
+    "name": "Ferir / Calculando Dano",
+    "description": "O dano é calculado nesta ordem:<br>1) O atacante rola o dano e aplica reduções ou aumentos relevantes (ex.: Exposto, metade do dano por habilidades).<br>2) A ARMADURA do alvo é subtraída do dano total.<br>3) Quaisquer outras reduções do defensor são aplicadas ao dano restante, incluindo RESISTÊNCIA, sistemas, talentos etc."
+  },
+  {
+    "name": "Queimadura",
+    "description": "Quando um personagem sofre QUEIMADURA, ocorrem dois efeitos: primeiro, ele sofre imediatamente o dano de QUEIMADURA (ignorando ARMADURA) e registra esse valor em seus marcadores de queimadura. No final do seu turno, personagens com queimadura fazem um teste de ENGENHARIA: em um sucesso, removem toda a queimadura acumulada; em uma falha, sofrem dano de QUEIMADURA igual ao total acumulado.<br><br>Falhar no teste de ENGENHARIA não aumenta a queimadura acumulada, apenas impede que ela seja removida. Mesmo atingido por múltiplas fontes de QUEIMADURA, o personagem faz apenas um teste de ENGENHARIA por turno."
+  }
+]
