@@ -1,0 +1,41 @@
+name: Release Foundry VTT Module
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare module.json and package module.zip
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.GITHUB_REF_NAME;
+            const version = tag.replace(/^v/, "");
+            const repo = process.env.GITHUB_REPOSITORY;
+            const mod = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            mod.version = version;
+            mod.url = `https://github.com/${repo}`;
+            mod.manifest = `https://github.com/${repo}/releases/latest/download/module.json`;
+            mod.download = `https://github.com/${repo}/releases/download/${tag}/module.zip`;
+            fs.writeFileSync("module.json", JSON.stringify(mod, null, 2) + "\n", "utf8");
+          '
+          zip -r module.zip module.json README.md scripts styles data
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip
+          generate_release_notes: true

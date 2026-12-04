@@ -31,7 +31,18 @@ Módulo para **Foundry VTT (v11, v12 e v13)** que oferece uma **janela interativ
 
 ## Instalação
 
-1. Copie a pasta `lancer-livro-basico-journals` para o diretório de módulos do seu Foundry VTT:
+### Via URL de Manifesto (Recomendado)
+
+1. No Foundry VTT, acesse **Add-on Modules** → **Install Module**.
+2. Cole a URL de manifesto abaixo em **Manifest URL**:
+   ```
+   https://github.com/LPfontes/lancer-compendium-browser/releases/latest/download/module.json
+   ```
+3. Clique em **Install** e ative **Lancer — C/C Compêndio de Regras (SRD & Dados)** em **Gerenciar Módulos**.
+
+### Instalação Manual
+
+1. Copie a pasta do módulo para o diretório de módulos do Foundry VTT:
    - Windows: `%LOCALAPPDATA%/FoundryVTT/Data/modules/`
    - Linux/macOS: `<FoundryUserData>/Data/modules/`
 2. Reinicie o Foundry VTT e ative **Lancer — C/C Compêndio de Regras (SRD & Dados)** em **Gerenciar Módulos**.
